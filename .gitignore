@@ -16,6 +16,10 @@ dist/
 *.swo
 .DS_Store
 
+# Node version
+.node-version
+.nvmrc
+
 # Logs
 npm-debug.log*
 yarn-debug.log*

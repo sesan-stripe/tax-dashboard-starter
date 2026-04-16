@@ -8,7 +8,7 @@ import { Icon } from '../../icons/SailIcons';
 export default function SidebarNav() {
   const location = useLocation();
   const basePath = useBasePath();
-  const [expandedSection, setExpandedSection] = useState('more');
+  const [expandedSection, setExpandedSection] = useState(null);
 
   const isActive = (path) => location.pathname === (path ? `${basePath}/${path}` : basePath || '/');
 
@@ -30,10 +30,10 @@ export default function SidebarNav() {
 
       {/* Main Navigation */}
       <div className="">
-        <NavItem icon={<Icon name="home" size="small" fill="currentColor" />} label="Home" to="" active={isActive('')} />
-        <NavItem icon={<Icon name="balance" size="small" fill="currentColor" />} label="Balances" to="balances" active={isActive('balances')} />
+        <NavItem icon={<Icon name="home" size="small" fill="currentColor" />} label="Home" />
+        <NavItem icon={<Icon name="balance" size="small" fill="currentColor" />} label="Balances" />
         <NavItem icon={<Icon name="arrowsLoop" size="small" fill="currentColor" />} label="Transactions" />
-        <NavItem icon={<Icon name="person" size="small" fill="currentColor" />} label="Directory" />
+        <NavItem icon={<Icon name="person" size="small" fill="currentColor" />} label="Customers" />
         <NavItem icon={<Icon name="product" size="small" fill="currentColor" />} label="Product catalog" />
       </div>
 
@@ -47,71 +47,34 @@ export default function SidebarNav() {
             sectionId="connect"
             expandedSection={expandedSection}
             onToggle={setExpandedSection}
-          >
-            <SubNavItem
-              label="Overview"
-              to="connect"
-              highlighted={isActive('connect')}
-            />
-            <SubNavItem
-              label="Connected accounts"
-              to="connect/accounts"
-              highlighted={location.pathname.startsWith(basePath + '/connect/accounts')}
-            />
-            <SubNavItem label="Capital" />
-          </ExpandableNavItem>
+          />
           <ExpandableNavItem
             icon={<Icon name="wallet" size="small" fill="currentColor" />}
             label="Payments"
             sectionId="payments"
             expandedSection={expandedSection}
             onToggle={setExpandedSection}
-          >
-            <SubNavItem label="Analytics" />
-            <SubNavItem label="Disputes" />
-            <SubNavItem label="Radar" />
-            <SubNavItem label="Payment Links" />
-            <SubNavItem label="Terminal" />
-          </ExpandableNavItem>
+          />
           <ExpandableNavItem
             icon={<Icon name="invoice" size="small" fill="currentColor" />}
             label="Billing"
             sectionId="billing"
             expandedSection={expandedSection}
             onToggle={setExpandedSection}
-          >
-            <SubNavItem label="Overview" />
-            <SubNavItem label="Subscriptions" />
-            <SubNavItem label="Invoices" />
-            <SubNavItem label="Usage-based" />
-            <SubNavItem label="Revenue recovery" />
-          </ExpandableNavItem>
+          />
           <ExpandableNavItem
             icon={<Icon name="barChart" size="small" fill="currentColor" />}
             label="Reporting"
             sectionId="reporting"
             expandedSection={expandedSection}
             onToggle={setExpandedSection}
-          >
-            <SubNavItem label="Reports" />
-            <SubNavItem label="Sigma" />
-            <SubNavItem label="Revenue Recognition" />
-            <SubNavItem label="Data management" />
-          </ExpandableNavItem>
-          <NavItem icon={<Icon name="product" size="small" fill="currentColor" />} label="Components" to="components" active={isActive('components')} />
-          <ExpandableNavItem
-            icon={<Icon name="more" size="small" fill="currentColor" />}
-            label="More"
-            sectionId="more"
-            expandedSection={expandedSection}
-            onToggle={setExpandedSection}
-          >
-            <SubNavItem
-              label="Tax"
-              to="tax"
-              highlighted={isActive('tax')}
-            />
-          </ExpandableNavItem>
+          />
+          <NavItem
+            icon={<Icon name="tax" size="small" fill="currentColor" />}
+            label="Tax"
+            to="tax"
+            active={isActive('tax')}
+          />
         </div>
       </div>
     </>

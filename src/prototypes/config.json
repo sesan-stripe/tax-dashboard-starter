@@ -1,7 +1,7 @@
 {
   "prototype1": {
-    "name": "Dashboard",
-    "description": "Full dashboard with sidebar, header, and control panel.",
+    "name": "Tax Dashboard",
+    "description": "Tax dashboard with locations table, filterable views, and key metrics.",
     "status": "active",
     "default": true
   },

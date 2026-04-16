@@ -8,13 +8,6 @@ import SidebarNav from './SidebarNav';
 import HeaderNav from './HeaderNav';
 
 // Pages
-import Home from './pages/Home';
-import Balances from './pages/Balances';
-import ConnectOverview from './pages/ConnectOverview';
-import ConnectedAccounts from './pages/ConnectedAccounts';
-import ConnectedAccountDetail from './pages/ConnectedAccountDetail';
-import Settings from './pages/Settings';
-import Components from './pages/Components';
 import Tax from './pages/Tax';
 
 export default function Prototype1App({ basePath = '' }) {
@@ -53,12 +46,6 @@ export default function Prototype1App({ basePath = '' }) {
                 <Routes>
                   <Route path="" element={<Navigate to="tax" replace />} />
                   <Route path="tax" element={<Tax />} />
-                  <Route path="balances" element={<Balances />} />
-                  <Route path="connect" element={<ConnectOverview />} />
-                  <Route path="connect/accounts" element={<ConnectedAccounts />} />
-                  <Route path="connect/accounts/:accountId/*" element={<ConnectedAccountDetail />} />
-                  <Route path="components" element={<Components />} />
-                  <Route path="settings/*" element={<Settings />} />
                   <Route path="*" element={<Navigate to={basePath || "/"} replace />} />
                 </Routes>
               </div>
