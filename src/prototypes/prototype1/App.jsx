@@ -3,8 +3,7 @@ import { Routes, Route, Navigate } from 'react-router-dom';
 import { BasePathContext } from '../../contexts/BasePath';
 import { Sidebar } from '../../sail/Sidebar';
 import { Header, SandboxBanner, SANDBOX_HEIGHT } from '../../sail/Header';
-import { Workbench, WORKBENCH_BAR_HEIGHT, SetupGuide } from '../../sail';
-import ControlPanel from './ControlPanel';
+import { Workbench, WORKBENCH_BAR_HEIGHT } from '../../sail';
 import SidebarNav from './SidebarNav';
 import HeaderNav from './HeaderNav';
 
@@ -16,40 +15,12 @@ import ConnectedAccounts from './pages/ConnectedAccounts';
 import ConnectedAccountDetail from './pages/ConnectedAccountDetail';
 import Settings from './pages/Settings';
 import Components from './pages/Components';
+import Tax from './pages/Tax';
 
 export default function Prototype1App({ basePath = '' }) {
   const [darkMode, setDarkMode] = useState(false);
   const [sandboxMode, setSandboxMode] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [showFloatie, setShowFloatie] = useState(true);
-  const [setupSections, setSetupSections] = useState([
-    {
-      id: 'get-started',
-      title: 'Get started',
-      items: [
-        { id: 'create-account', label: 'Create your account', complete: true },
-        { id: 'verify-email', label: 'Verify your email', complete: false },
-        { id: 'add-business-details', label: 'Add business details', complete: false },
-      ],
-    },
-    {
-      id: 'set-up-payments',
-      title: 'Set up payments',
-      items: [
-        { id: 'add-bank-account', label: 'Add a bank account', complete: false },
-        { id: 'create-first-product', label: 'Create your first product', complete: false },
-      ],
-    },
-    {
-      id: 'go-live',
-      title: 'Go live',
-      locked: true,
-      items: [
-        { id: 'review-checklist', label: 'Review go-live checklist', complete: false },
-        { id: 'activate-account', label: 'Activate your account', complete: false },
-      ],
-    },
-  ]);
 
   useEffect(() => {
     document.documentElement.classList.toggle('dark', darkMode);
@@ -59,15 +30,6 @@ export default function Prototype1App({ basePath = '' }) {
   return (
     <BasePathContext.Provider value={basePath}>
       <div className="min-h-screen bg-surface">
-        <ControlPanel
-          darkMode={darkMode}
-          onToggleDarkMode={() => setDarkMode(!darkMode)}
-          sandboxMode={sandboxMode}
-          onToggleSandboxMode={() => setSandboxMode(!sandboxMode)}
-          showFloatie={showFloatie}
-          onToggleFloatie={() => setShowFloatie(!showFloatie)}
-        />
-
         <div className="flex flex-col min-h-screen">
           <div className="flex flex-row flex-1 bg-surface">
             {/* Sandbox Banner */}
@@ -89,7 +51,8 @@ export default function Prototype1App({ basePath = '' }) {
 
                 {/* Content */}
                 <Routes>
-                  <Route path="" element={<Home />} />
+                  <Route path="" element={<Navigate to="tax" replace />} />
+                  <Route path="tax" element={<Tax />} />
                   <Route path="balances" element={<Balances />} />
                   <Route path="connect" element={<ConnectOverview />} />
                   <Route path="connect/accounts" element={<ConnectedAccounts />} />
@@ -102,29 +65,6 @@ export default function Prototype1App({ basePath = '' }) {
             </div>
           </div>
         </div>
-
-        {/* Setup Guide Floatie */}
-        <SetupGuide
-          visible={showFloatie}
-          sections={setupSections}
-          intro={{
-            heading: 'Welcome ',
-            body: "You can edit this text in App.jsx. Hide by removing the intro prop from the SetupGuide component.",
-          }}
-          onItemClick={(itemId, sectionId) => {
-            setSetupSections((prev) =>
-              prev.map((section) => {
-                if (section.id !== sectionId) return section;
-                return {
-                  ...section,
-                  items: section.items.map((item) =>
-                    item.id === itemId ? { ...item, complete: !item.complete } : item
-                  ),
-                };
-              })
-            );
-          }}
-        />
 
         {/* Workbench */}
         <Workbench

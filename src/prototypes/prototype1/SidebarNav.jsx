@@ -8,7 +8,7 @@ import { Icon } from '../../icons/SailIcons';
 export default function SidebarNav() {
   const location = useLocation();
   const basePath = useBasePath();
-  const [expandedSection, setExpandedSection] = useState('connect');
+  const [expandedSection, setExpandedSection] = useState('more');
 
   const isActive = (path) => location.pathname === (path ? `${basePath}/${path}` : basePath || '/');
 
@@ -99,7 +99,19 @@ export default function SidebarNav() {
             <SubNavItem label="Data management" />
           </ExpandableNavItem>
           <NavItem icon={<Icon name="product" size="small" fill="currentColor" />} label="Components" to="components" active={isActive('components')} />
-          <NavItem icon={<Icon name="more" size="small" fill="currentColor" />} label="More" />
+          <ExpandableNavItem
+            icon={<Icon name="more" size="small" fill="currentColor" />}
+            label="More"
+            sectionId="more"
+            expandedSection={expandedSection}
+            onToggle={setExpandedSection}
+          >
+            <SubNavItem
+              label="Tax"
+              to="tax"
+              highlighted={isActive('tax')}
+            />
+          </ExpandableNavItem>
         </div>
       </div>
     </>
