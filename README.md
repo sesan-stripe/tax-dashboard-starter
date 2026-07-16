@@ -41,6 +41,58 @@ This template supports multiple independent prototypes, each with its own pages,
 - Components in `src/sail/` are shared across all prototypes.
 - To delete a prototype, remove its folder from `src/prototypes/` and its entry from `config.json`.
 
+## Using This as Your Own Starter (Syncing from Upstream)
+
+This repo is a **GitHub template**. Your team can create their own independent repo from it and still pull in shared component updates over time. Updates flow down a chain:
+
+```
+sail-dashboard-starter  →  tax-dashboard-starter  →  your team's repo
+   (shared components)       (this repo, + Tax)        (your prototypes)
+```
+
+Each level keeps its own prototypes and branding, and selectively pulls **shared code** from the level above via `npm run sync-upstream`.
+
+### Create your own repo from this template
+
+1. On GitHub, open this repo and click **"Use this template" → Create a new repository**. You get a clean repo with no shared history.
+2. Clone it and point `upstream` at this repo:
+
+   ```bash
+   git clone https://github.com/<you>/<your-new-repo>.git
+   cd <your-new-repo>
+   git remote add upstream https://github.com/sesan-stripe/tax-dashboard-starter.git
+   git fetch upstream
+   ```
+
+That's the only wiring needed — the inherited `sync-upstream` script uses whatever `upstream` points to.
+
+### Pull the latest shared components
+
+```bash
+npm run sync-upstream   # fetch upstream + check out shared dirs, then review the diff
+npm run build           # verify it still compiles
+git commit -am "Sync shared components from upstream"
+```
+
+`sync-upstream` only touches **shared** directories, leaving your prototypes and branding alone:
+
+| Pulled from upstream ✅ | Kept as yours 🔒 |
+|---|---|
+| `src/sail/` (components) | `src/prototypes/` (your pages) |
+| `src/docs/` | `src/prototypes/config.json` |
+| `src/icons/` | `README.md` / branding |
+| `scripts/templates/` | `src/index.css` (review by hand — has shared tokens + your tweaks) |
+
+To change what gets pulled, edit the paths in the `sync-upstream` script in `package.json` (e.g. add `src/prototypes/prototype1` if you want to inherit the Tax prototype as a starting point).
+
+Notes: `sync-upstream` adds and updates files but does **not** delete files removed upstream, and it collapses upstream history into a single local commit. Both are fine for a starter repo.
+
+### Point your agent at this
+
+Paste this to Claude Code in your new repo to have it set everything up:
+
+> This repo was created from the `tax-dashboard-starter` GitHub template. Set it up to pull shared component updates from it: add `https://github.com/sesan-stripe/tax-dashboard-starter.git` as a git remote named `upstream`, fetch it, confirm `npm run sync-upstream` is present in package.json (it should be inherited), then run it, verify with `npm run build`, and commit. Don't touch anything in `src/prototypes/` or the branding. Read the "Syncing from Upstream" section of the README first.
+
 ## Project Structure
 
 ```
@@ -110,4 +162,5 @@ npm run build            # Production build to dist/
 npm run preview          # Preview production build
 npm run lint             # Run ESLint
 npm run create-prototype # Scaffold a new prototype
+npm run sync-upstream    # Pull shared components from the upstream repo (see "Syncing from Upstream")
 ```
