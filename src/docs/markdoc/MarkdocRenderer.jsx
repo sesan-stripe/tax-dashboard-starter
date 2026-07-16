@@ -4,6 +4,13 @@ import yaml from 'js-yaml';
 import config from './config';
 import components from './components.jsx';
 
+function slugify(value = '') {
+  return value
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+}
+
 function parseFrontmatter(raw) {
   const match = raw.match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/);
   if (!match) return { frontmatter: {}, body: raw };
@@ -24,6 +31,12 @@ function extractHeadings(node, headings = []) {
       id: node.attributes.id,
       label: text,
       depth: node.attributes.level,
+    });
+  } else if (node.type === 'tag' && node.tag === 'section' && node.attributes?.title) {
+    headings.push({
+      id: node.attributes.id || slugify(node.attributes.title),
+      label: node.attributes.title,
+      depth: 3,
     });
   }
   if (node.children) {

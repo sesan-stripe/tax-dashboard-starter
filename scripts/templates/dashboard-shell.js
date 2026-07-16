@@ -45,7 +45,7 @@ export default function SidebarNav() {
         <NavItem icon={<Icon name="home" size="small" fill="currentColor" />} label="Home" to="" active={isActive('')} />
         <NavItem icon={<Icon name="balance" size="small" fill="currentColor" />} label="Balances" to="balances" active={isActive('balances')} />
         <NavItem icon={<Icon name="arrowsLoop" size="small" fill="currentColor" />} label="Transactions" />
-        <NavItem icon={<Icon name="person" size="small" fill="currentColor" />} label="Directory" />
+        <NavItem icon={<Icon name="person" size="small" fill="currentColor" />} label="Network" />
         <NavItem icon={<Icon name="product" size="small" fill="currentColor" />} label="Product catalog" />
       </div>
 
@@ -221,74 +221,106 @@ export default function ${pascal}App({ basePath = '' }) {
   );
 }
 `,
-    'ControlPanel.jsx': `import { useState } from 'react';
+    'ControlPanel.jsx': `import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
   ControlPanelButton,
-  ControlPanelHeader,
   ControlPanelBody,
   MARGIN,
   PANEL_WIDTH,
-  DropZone,
-  useDragSnap,
   InfoBanner,
   ContextDialog,
 } from '../../sail/ControlPanel';
 import { Switch } from '../../sail';
+import { Icon } from '../../icons/SailIcons';
 
 export default function ControlPanel({ darkMode, onToggleDarkMode, sandboxMode, onToggleSandboxMode }) {
   const navigate = useNavigate();
-  const [minimized, setMinimized] = useState(false);
+  const [expanded, setExpanded] = useState(true);
+  const [animating, setAnimating] = useState(true);
   const [contextOpen, setContextOpen] = useState(false);
-  const { side, dragging, settling, settlePos, dragPos, snapTarget, panelRef, onPointerDown, didDrag, restLeft, bottomOffset, bottomExpr } = useDragSnap();
 
-  let style;
-  if (dragging && dragPos) {
-    style = { left: dragPos.left, right: 'auto', bottom: dragPos.bottom, transition: 'none' };
-  } else if (settling && settlePos) {
-    style = { left: settlePos.left, right: 'auto', bottom: settlePos.bottom, transition: 'left 0.25s ease, bottom 0.25s ease' };
-  } else {
-    style = { left: restLeft, right: 'auto', bottom: bottomExpr };
-  }
+  const open = () => {
+    setExpanded(true);
+    requestAnimationFrame(() => setAnimating(true));
+  };
+
+  const close = () => {
+    setAnimating(false);
+  };
+
+  useEffect(() => {
+    if (!expanded || animating) return;
+    const timer = setTimeout(() => setExpanded(false), 150);
+    return () => clearTimeout(timer);
+  }, [animating, expanded]);
+
+  const bottomExpr = \`calc(var(--workbench-height, 0px) + \${MARGIN}px)\`;
 
   return (
     <>
-      {dragging && didDrag.current && (
-        <DropZone snapSide={snapTarget} panelRef={panelRef} bottomOffset={bottomOffset} />
-      )}
-
-      <div
-        ref={panelRef}
-        onPointerDown={onPointerDown}
-        className={\`fixed z-[100] bg-surface rounded-lg shadow-lg overflow-hidden border border-border select-none \${dragging ? 'cursor-grabbing' : ''}\`}
-        style={{ ...style, width: PANEL_WIDTH }}
+      {/* Collapsed FAB */}
+      <button
+        onClick={open}
+        className="fixed z-[100] left-3 w-10 h-10 rounded-full bg-surface border border-border shadow-lg flex items-center justify-center cursor-pointer hover:bg-offset origin-bottom-left"
+        style={{
+          bottom: bottomExpr,
+          transform: expanded ? 'scale(0)' : 'scale(1)',
+          opacity: expanded ? 0 : 1,
+          pointerEvents: expanded ? 'none' : 'auto',
+          transition: 'transform 150ms, opacity 150ms, background-color 150ms',
+        }}
       >
-        <ControlPanelHeader
-          minimized={minimized}
-          onToggle={() => { if (!didDrag.current) setMinimized(!minimized); }}
-        />
-        <ControlPanelBody minimized={minimized}>
-          <InfoBanner />
-          <Switch
-            checked={darkMode}
-            onChange={onToggleDarkMode}
-            label="Dark mode"
-            className="w-full"
-          />
-          <Switch
-            checked={sandboxMode}
-            onChange={onToggleSandboxMode}
-            label="Sandbox mode"
-            className="w-full"
-          />
-          <ControlPanelButton onClick={() => setContextOpen(true)}>
-            Show context
-          </ControlPanelButton>
-          <ControlPanelButton onClick={() => navigate('/')}>
-            View all prototypes
-          </ControlPanelButton>
-        </ControlPanelBody>
-      </div>
+        <Icon name="settings" size="small" className="text-icon-subdued" />
+      </button>
+
+      {/* Expanded panel */}
+      {expanded && (
+        <div
+          className="fixed z-[100] bg-surface rounded-lg shadow-lg overflow-hidden border border-border select-none origin-bottom-left"
+          style={{
+            width: PANEL_WIDTH,
+            left: MARGIN,
+            bottom: bottomExpr,
+            transform: animating ? 'scale(1)' : 'scale(0.8)',
+            opacity: animating ? 1 : 0,
+            transition: 'transform 150ms, opacity 150ms',
+          }}
+        >
+          <div className="flex items-center justify-between gap-4 px-3 py-2">
+            <span className="text-label-medium-emphasized text-default">
+              Prototype controls
+            </span>
+            <button
+              onClick={close}
+              className="w-6 h-6 flex items-center justify-center rounded-md text-icon-default hover:bg-offset cursor-pointer transition-colors -mr-1"
+            >
+              <Icon name="cancel" size="xsmall" fill="currentColor" className="size-[10px]" />
+            </button>
+          </div>
+          <ControlPanelBody minimized={false}>
+            <InfoBanner />
+            <Switch
+              checked={darkMode}
+              onChange={onToggleDarkMode}
+              label="Dark mode"
+              className="w-full"
+            />
+            <Switch
+              checked={sandboxMode}
+              onChange={onToggleSandboxMode}
+              label="Sandbox mode"
+              className="w-full"
+            />
+            <ControlPanelButton onClick={() => setContextOpen(true)}>
+              Show context
+            </ControlPanelButton>
+            <ControlPanelButton onClick={() => navigate('/')}>
+              View all prototypes
+            </ControlPanelButton>
+          </ControlPanelBody>
+        </div>
+      )}
 
       <ContextDialog open={contextOpen} onClose={() => setContextOpen(false)}>
         {/* Add your prototype context here */}

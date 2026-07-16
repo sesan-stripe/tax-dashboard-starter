@@ -11,12 +11,13 @@ const Toggle = ({
   description,
   selected = false,
   onClick,
+  inline = false,
 }) => {
   return (
     <button
       type="button"
       onClick={onClick}
-      className={`w-full h-full text-left rounded-lg transition-colors cursor-pointer flex flex-col items-stretch ${selected
+      className={`${inline ? '' : 'w-full h-full'} text-left rounded-lg transition-colors cursor-pointer flex flex-col items-stretch ${selected
         ? 'border-2 border-brand-500 p-[11px]'
         : 'border border-border hover:bg-offset p-[12px]'
         }`}

@@ -9,7 +9,8 @@
     "build": "vite build",
     "preview": "vite preview",
     "lint": "eslint .",
-    "create-prototype": "node scripts/create-prototype.js"
+    "create-prototype": "node scripts/create-prototype.js",
+    "sync-upstream": "git fetch upstream && git checkout upstream/main -- src/sail src/docs src/icons scripts/templates && git status"
   },
   "dependencies": {
     "@markdoc/markdoc": "^0.5.5",

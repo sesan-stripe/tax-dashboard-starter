@@ -8,7 +8,7 @@ export default function DocsPage({ content }) {
   const breadcrumbs = frontmatter.breadcrumbs || [];
 
   return (
-    <div className="flex gap-10">
+    <div className="flex gap-16">
       {/* Main content */}
       <div className="flex-1 min-w-0 max-w-[1000px] text-default">
         {/* Breadcrumbs */}

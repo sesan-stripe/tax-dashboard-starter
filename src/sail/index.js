@@ -18,3 +18,6 @@ export { default as Toggle, ToggleGroup } from './Toggle';
 export { default as Tooltip } from './Tooltip';
 export { default as Workbench, WORKBENCH_BAR_HEIGHT, WORKBENCH_PANEL_HEIGHT } from './Workbench';
 export { default as SetupGuide } from './SetupGuide';
+
+// Charts
+export { LineChart, BarChart, SparkLineChart, SparkBarChart, MeterChart } from './charts';

@@ -1,3 +1,5 @@
+import Markdoc from '@markdoc/markdoc';
+
 const config = {
   nodes: {
     heading: {
@@ -49,7 +51,7 @@ const config = {
         type: { type: String, default: 'note' },
         title: { type: String },
       },
-      children: ['heading', 'paragraph', 'hr', 'image', 'table', 'tag', 'fence', 'blockquote', 'list', 'item'],
+      children: Markdoc.nodes.document.children,
     },
     link: {
       render: 'DocLink',
@@ -57,6 +59,47 @@ const config = {
         href: { type: String, default: '#' },
       },
       children: ['inline'],
+    },
+    tooltip: {
+      render: 'Tooltip',
+      attributes: {
+        label: { type: String, required: true },
+      },
+      children: ['inline'],
+    },
+    'resource-card': {
+      render: 'ResourceCard',
+      selfClosing: true,
+      attributes: {
+        title: { type: String, required: true },
+        description: { type: String, required: true },
+        tag: { type: String },
+        icon: { type: String, required: true },
+      },
+    },
+    'resource-cards': {
+      render: 'ResourceCards',
+      children: ['resource-card'],
+    },
+    badge: {
+      render: 'Badge',
+      attributes: {
+        tone: { type: String, default: 'default' },
+      },
+      children: ['inline'],
+    },
+    section: {
+      render: 'Section',
+      attributes: {
+        id: { type: String },
+        number: { type: String },
+        title: { type: String, required: true },
+        defaultOpen: { type: Boolean, default: true },
+        preview: { type: Boolean, default: false },
+        badge: { type: String },
+        collapsable: { type: Boolean, default: true },
+      },
+      children: Markdoc.nodes.document.children,
     },
   },
 };
