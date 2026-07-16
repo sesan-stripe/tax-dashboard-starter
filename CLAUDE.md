@@ -2,6 +2,33 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
+## Overview — What This Repo Is and How It Works
+
+**What it is.** A Stripe-style dashboard shell (React 19 + Vite 7 + Tailwind CSS 4), pre-loaded with a Tax prototype and a shared Stripe-styled component library. It's a launch pad for building and demoing tax-focused UI, and it's published as a **GitHub template** so teammates can create their own repos from it.
+
+**The three pillars.**
+
+1. **Prototypes** — each experiment lives in `src/prototypes/<id>/` with its own pages, sidebar, header, control panel, and routes. `/` lists all prototypes; each is served at `/<id>/*`. Auto-discovered via `import.meta.glob` — no registry edits needed. Create with `npm run create-prototype`. (Details in [Multi-Prototype Structure](#multi-prototype-structure).)
+2. **Shared components** — `src/sail/` (plus `src/icons/`, `src/docs/`) is a reusable component library shared across all prototypes. Build pages by composing these via the barrel import (`import { Button, Badge } from '../../../sail'`) — don't reinvent them. (Details in [Component Library](#component-library).)
+3. **Upstream sync chain** — shared code flows downhill between repos:
+
+   ```
+   sail-dashboard-starter  →  tax-dashboard-starter  →  a teammate's repo
+      (shared components)       (this repo, + Tax)        (their prototypes)
+   ```
+
+   Each repo keeps its own prototypes and branding but pulls **shared** code from the level above with `npm run sync-upstream`.
+
+**How the sync works (and the rules for it).**
+
+- `npm run sync-upstream` runs: `git fetch upstream && git checkout upstream/main -- src/sail src/docs src/icons scripts/templates && git status`. It pulls only those **shared** paths from the `upstream` remote.
+- It is deliberately **not** a full `git merge` — a full merge would re-conflict on branding, `README.md`, and `src/prototypes/config.json` every time, since those are the files each repo intentionally diverges on.
+- **Never sync-pull or overwrite these** (they are owned per-repo): `src/prototypes/`, `src/prototypes/config.json`, `README.md`, branding, and `CLAUDE.md`. `src/index.css` is mixed (shared theme tokens + local tweaks) — **review it by hand**, don't blind-checkout.
+- Caveats: `sync-upstream` adds/updates files but does **not** delete files removed upstream, and it collapses upstream history into one local commit. After syncing, run `npm run build` to confirm shared-code changes didn't break prototypes that import them, then commit.
+- The `upstream` remote must point at the parent repo. In this repo it's `sail-dashboard-starter`; in a teammate's repo it should be `tax-dashboard-starter`. The script itself is generic — it uses whatever `upstream` resolves to.
+
+**Setting up a downstream repo** (what to do if a teammate points you at a fresh repo created from this template): add the parent as `upstream` (`git remote add upstream <parent-repo-url>`), `git fetch upstream`, confirm `sync-upstream` exists in `package.json` (inherited), run it, `npm run build`, and commit. Do not touch `src/prototypes/` or branding.
+
 ## Commands
 
 ```bash
@@ -10,6 +37,7 @@ npm run build            # Production build to dist/
 npm run preview          # Preview production build locally
 npm run lint             # ESLint check
 npm run create-prototype # Scaffold a new prototype (see below)
+npm run sync-upstream    # Pull shared components from the upstream repo (see Overview)
 ```
 
 ## Architecture
