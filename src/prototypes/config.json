@@ -1,13 +1,8 @@
 {
   "prototype1": {
-    "name": "Tax Dashboard",
+    "name": "Tax Dashboard Starter",
     "description": "Tax dashboard with locations table, filterable views, and key metrics.",
     "status": "active",
     "default": true
-  },
-  "prototype2": {
-    "name": "Docs",
-    "description": "Prototype Stripe docs pages using Markdoc",
-    "status": "active"
   }
 }
