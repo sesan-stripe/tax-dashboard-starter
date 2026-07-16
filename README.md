@@ -2,6 +2,23 @@
 
 A starter template for building tax-focused dashboard experiences with Claude Code. Built with React 19, Vite 7, and Tailwind CSS 4.
 
+## Overview
+
+**What this is.** A Stripe-style dashboard shell, pre-loaded with a Tax prototype and a shared component library, meant as a launch pad for building and demoing tax-focused UI. It's a GitHub **template** — your team creates their own repo from it and builds independently, while still pulling shared component updates over time.
+
+**How it works.** Three ideas hold it together:
+
+- **Prototypes** — each experiment lives in `src/prototypes/<id>/` with its own pages, sidebar, and routes. The homepage `/` lists them; each is served at `/<id>`. Add one with `npm run create-prototype`.
+- **Shared components** — everything in `src/sail/` (plus `src/icons/`, `src/docs/`) is a reusable Stripe-styled component library shared across all prototypes. You build pages by composing these, not reinventing them.
+- **Upstream sync** — this repo pulls shared components from `sail-dashboard-starter`, and your team's repos pull from this one, forming a chain. `npm run sync-upstream` brings down the latest shared code without touching your own prototypes or branding. See [Syncing from Upstream](#using-this-as-your-own-starter-syncing-from-upstream).
+
+```
+sail-dashboard-starter  →  tax-dashboard-starter  →  your team's repo
+   (shared components)       (this repo, + Tax)        (your prototypes)
+```
+
+**What it contains.** A Tax dashboard prototype (Overview + filterable Locations table), the `sail` component library (Button, Badge, Dialog, Table, Chip, charts, and more), a Stripe dashboard shell (sidebar, header, sandbox + dark mode), typography and color-token systems wired for dark mode, and scaffolding to spin up new prototypes. Full breakdown in [What's Included](#whats-included) and [Project Structure](#project-structure).
+
 ## Quick Start
 
 Requires Node.js 20+. Install via `nvm install 20` if needed.
